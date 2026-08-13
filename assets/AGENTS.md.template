@@ -1,0 +1,31 @@
+# Project Agent Instructions
+
+## Workflow entry
+
+- 对非琐碎的软件工程任务自动使用 `holder` 工作流；用户不需要每次重复提醒。
+- 开始修改前读取适用的 `AGENTS.md`、`PROJECT_MAP.md`、`PROJECT_STATE.md` 和项目命令入口。
+- 简单局部修改采用轻量定位与验证；跨模块、公共契约、数据、安全、发布和大型重构按风险扩大分析。
+
+## Safety and versioning
+
+- 版本记录、项目状态和备份是独立事项。
+- 未经用户明确要求或明确同意具体方案，不创建 ZIP、备份副本、快照、分支、commit 或 tag。
+- 保留用户已有改动，不覆盖无关文件；删除、迁移和外部写入先列出范围并确认。
+
+## Validation and resources
+
+- 先运行目标验证，再运行必要的完整门禁；检查脚本覆盖关系，避免重复运行同一检查。
+- 构建、全量测试、仓库级扫描和打包等重型任务串行执行。
+- Windows PowerShell 中优先使用可用的 `.cmd` 包管理器入口，不先触发受策略限制的 `.ps1`。
+
+## Project-specific rules
+
+- Package manager: `<npm / pnpm / yarn / other>`
+- Install: `<command>`
+- Target tests: `<command>`
+- Full validation: `<command>`
+- Dev/start command: `<command>`
+- Version source: `<path and field>`
+- Project map: `<path>`
+- Project state: `<path>`
+- Do not modify: `<directories, generated files, user data>`

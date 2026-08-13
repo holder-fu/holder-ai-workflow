@@ -1,0 +1,4 @@
+interface:
+  display_name: "Holder"
+  short_description: "自动读取 AGENTS.md，安全开发项目并控制验证资源"
+  default_prompt: "自动读取适用的 AGENTS.md 后按 holder 流程完成任务；先做目标验证，必要时再串行执行完整门禁，不创建未授权备份。"

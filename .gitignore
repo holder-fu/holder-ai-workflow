@@ -1,0 +1,19 @@
+# Local/editor files
+.idea/
+.vscode/
+*.swp
+*.tmp
+
+# Python cache and generated output
+__pycache__/
+*.pyc
+dist/
+build/
+
+# Archives, binaries, and local secrets
+*.zip
+*.7z
+*.exe
+.env
+.env.*
+secrets.json
