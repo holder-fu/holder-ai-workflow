@@ -2,15 +2,18 @@
 
 `holder` is a portable software-engineering skill for different LLMs and coding agents. It helps an agent understand a real repository, follow local rules, control change scope, track development state, and validate work according to risk.
 
+For installation, invocation, repository integration, release preparation, examples, and troubleshooting, see the complete [English usage guide](USAGE.md).
+
 ## Features
 
 - Automatically reads applicable `AGENTS.md`, project maps, and project state files.
 - Routes implementation, debugging, refactoring, performance, review, and release tasks by risk.
-- Uses `PROJECT_MAP.md`, `MODULE_MAP.md`, and `PROJECT_STATE.md` to avoid wasteful full-repository reading.
+- Uses `.holder/PROJECT_MAP.md`, module maps under `.holder/modules/`, and `.holder/PROJECT_STATE.md` to avoid wasteful full-repository reading.
 - Records the development version, unreleased changes, verification results, and remaining risks.
 - Separates version tracking from backups; it does not create ZIP files, snapshots, branches, commits, or tags without explicit authorization.
 - Prefers `.cmd` package-manager entry points on Windows to avoid PowerShell execution-policy failures.
 - Provides workflows for screenshots, design references, screen recordings, and dynamic visual feedback.
+- Reuses native host subagents when available; delegates only independent work, prevents overlapping writes, and keeps final verification with the primary agent.
 
 ## Install in Codex
 
@@ -21,7 +24,7 @@ Copy-Item -Recurse -Force .\holder "$env:USERPROFILE\.codex\skills\holder"
 Or clone this repository and copy the skill:
 
 ```powershell
-git clone https://github.com/<your-name>/holder.git
+git clone https://github.com/holder-fu/holder-ai-workflow.git holder
 Copy-Item -Recurse -Force .\holder "$env:USERPROFILE\.codex\skills\holder"
 ```
 
@@ -36,8 +39,10 @@ Recommended project structure:
 ```text
 project/
 ├── AGENTS.md
-├── PROJECT_MAP.md
-├── PROJECT_STATE.md
+├── .holder/
+│   ├── PROJECT_MAP.md
+│   ├── PROJECT_STATE.md
+│   └── modules/
 └── src/
 ```
 

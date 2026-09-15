@@ -10,6 +10,9 @@
 - Project map: `not established`
 - Release readiness: `not assessed`
 - Release readiness target: `not established`
+- Execution mode: `task-scoped`
+- Completion target: `not established`
+- Continuation status: `inactive`
 
 ## Current baseline
 
@@ -18,6 +21,9 @@
 - Build command:
 - Test command:
 - Current development focus:
+- Current stage:
+- Next executable step:
+- Active blocker or required approval: none
 
 ## Unreleased changes
 

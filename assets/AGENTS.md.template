@@ -3,7 +3,7 @@
 ## Workflow entry
 
 - 对非琐碎的软件工程任务自动使用 `holder` 工作流；用户不需要每次重复提醒。
-- 开始修改前读取适用的 `AGENTS.md`、`PROJECT_MAP.md`、`PROJECT_STATE.md` 和项目命令入口。
+- 开始修改前读取适用的 `AGENTS.md`、`.holder/PROJECT_MAP.md`、`.holder/PROJECT_STATE.md` 和项目命令入口。
 - 简单局部修改采用轻量定位与验证；跨模块、公共契约、数据、安全、发布和大型重构按风险扩大分析。
 
 ## Safety and versioning

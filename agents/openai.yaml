@@ -1,4 +1,4 @@
 interface:
   display_name: "Holder"
-  short_description: "自动读取 AGENTS.md，安全开发项目并控制验证资源"
-  default_prompt: "自动读取适用的 AGENTS.md 后按 holder 流程完成任务；先做目标验证，必要时再串行执行完整门禁，不创建未授权备份。"
+  short_description: "项目级持续推进、自检下一步并完成安全验收"
+  default_prompt: "使用 $holder 完成我的开发目标；若目标是完整项目、MVP 或端到端交付，启用连续完工模式，在每个检查点自检并自动继续剩余流程，直到最终验收通过或遇到必须由我处理的真实阻塞。"

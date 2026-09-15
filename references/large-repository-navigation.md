@@ -11,7 +11,7 @@
 ## 固定读取顺序
 
 1. 仓库规则、包清单、工作区配置和版本状态。
-2. 根级 `PROJECT_MAP.md` 或等价索引。
+2. `.holder/PROJECT_MAP.md` 或等价索引（所有 holder 产物统一位于仓库根目录的 `.holder/`）。
 3. 与任务匹配的一个或少数模块地图。
 4. 地图给出的入口、公共契约、状态所有者和相关测试。
 5. 沿实际导入、调用或数据流扩大一层；有证据才继续扩大。
@@ -20,14 +20,14 @@
 
 ## 没有地图时
 
-先读取顶层清单和浅层目录，不读取文件正文。若环境有 Python，可运行 `scripts/summarize_repository.py <repo>` 获得受限长度的目录与文件类型摘要；否则使用等价的文件统计能力。
+先读取顶层清单和浅层目录，不读取文件正文。若环境有 Python，可运行 `scripts/summarize_repository.py <repo>` 获得受限长度的目录与文件类型摘要；否则使用等价的文件统计能力。若需将该摘要持久化，也输出到 `.holder/repo-inventory.md`。
 
-随后只为已确认范围建立：
+随后只为已确认范围建立（全部位于仓库根目录的 `.holder/` 中）：
 
-- 根级地图：使用 `assets/PROJECT_MAP.template.md`，记录产品边界、模块路由、关键入口、命令和忽略区域。
-- 模块地图：使用 `assets/MODULE_MAP.template.md`，记录一个模块的职责、契约、数据流、依赖、测试和搜索锚点。
+- 根级地图：使用 `assets/PROJECT_MAP.template.md` 生成 `.holder/PROJECT_MAP.md`，记录产品边界、模块路由、关键入口、命令和忽略区域。
+- 模块地图：使用 `assets/MODULE_MAP.template.md` 生成 `.holder/modules/<stable-id>.md`，记录一个模块的职责、契约、数据流、依赖、测试和搜索锚点。
 
-优先遵循仓库已有文档位置与命名。没有约定时，根级使用 `PROJECT_MAP.md`；模块少时可在模块根放 `MODULE_MAP.md`，模块多时可集中到 `docs/ai/modules/<stable-id>.md`。根级地图必须链接模块地图。
+所有 holder 生成的结构与状态文档统一存放在仓库根目录的 `.holder/` 下（根级地图与状态文件在 `.holder/` 根，模块地图在 `.holder/modules/`）。除非仓库 `AGENTS.md` 明确指定了其他位置，否则不散落在仓库根目录、`docs/` 或各模块目录。根级地图必须链接模块地图。建议将 `.holder/` 加入仓库 `.gitignore`，因为它属于本代理工作产物，不应作为项目源码提交。
 
 不要为每个目录创建地图，也不要列出每个文件。第一次只覆盖当前任务验证过的模块，后续任务渐进补全。
 
