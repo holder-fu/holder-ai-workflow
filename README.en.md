@@ -56,3 +56,7 @@ project/
 ## Safety boundary
 
 `holder` provides an AI coding workflow only. It does not contain or install screenshot/recording software. Screenshots and recordings are user-provided evidence. It does not publish, push, delete files, or modify external systems without authorization.
+
+## License
+
+Released under the [MIT License](LICENSE).
